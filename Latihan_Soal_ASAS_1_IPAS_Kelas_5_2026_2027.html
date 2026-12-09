@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - IPAS Kelas 5</title>
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --success: #059669;
+    --success-bg: #d1fae5;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #bae6fd 0%, #bbf7d0 50%, #fef08a 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: 92px;
+  }
+  .container { max-width: 840px; margin: 0 auto; padding: 14px; }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(135deg, #0369a1 0%, #0d9488 55%, #16a34a 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(3, 105, 161, 0.28);
+    margin-bottom: 18px;
+    border: 3px solid #fff;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fef08a;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .hero-title { font-size: 1.42rem; font-weight: 900; line-height: 1.25; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .hero-sub { font-size: 1.04rem; font-weight: 800; margin-top: 8px; color: #fef08a; }
+  .hero-year { font-size: 0.9rem; margin-top: 4px; opacity: 0.95; font-weight: 600; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    border: 2px solid #bae6fd;
+    margin-bottom: 16px;
+  }
+
+  /* Login Form */
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; font-size: 0.98rem; }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: #f8fafc;
+  }
+  .form-input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15); }
+  .info-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+  .pill { background: #e0f2fe; border: 1.5px solid #7dd3fc; color: #0369a1; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 14px; padding: 13px 18px;
+    font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #0369a1, #0284c7); color: #fff; box-shadow: 0 4px 12px rgba(2,132,199,0.3); width: 100%; font-size: 1.06rem; }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+  .btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+  .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+  .btn-outline { background: #fff; color: #334155; border: 2px solid #cbd5e1; }
+  .btn-sm { padding: 8px 13px; font-size: 0.86rem; border-radius: 10px; }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky; top: 8px; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-radius: 16px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid #bae6fd;
+    margin-bottom: 14px;
+  }
+  .timer-box {
+    background: #fef3c7; color: #b45309; border: 2px solid #fcd34d;
+    padding: 6px 12px; border-radius: 12px; font-weight: 900; font-size: 0.96rem;
+    display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;
+  }
+  .timer-box.urgent { background: #fee2e2; color: #dc2626; border-color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+
+  /* Question Meta */
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px dashed #e2e8f0; }
+  .q-num-badge { background: #0284c7; color: #fff; font-weight: 800; padding: 5px 14px; border-radius: 999px; font-size: 0.94rem; }
+  .q-type-badge { background: #d1fae5; color: #065f46; font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; }
+  .q-cog-badge { background: #fef3c7; color: #b45309; font-weight: 800; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
+
+  .stimulus-box {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; text-align: center;
+  }
+  .stimulus-caption { font-size: 0.85rem; color: #334155; font-weight: 700; margin-top: 8px; }
+
+  .data-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.93rem;
+  }
+  .data-table th {
+    background: #0284c7; color: #fff; padding: 9px 10px; text-align: left; border: 1.5px solid #0369a1;
+  }
+  .data-table td {
+    padding: 8px 10px; border: 1.5px solid #cbd5e1; background: #fff;
+  }
+  .data-table tr:nth-child(even) td { background: #f0f9ff; }
+
+  .q-text { font-size: 1.05rem; line-height: 1.65; color: #0f172a; font-weight: 600; margin-bottom: 14px; }
+
+  /* Options PG */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 15px;
+    background: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .option-item:hover { border-color: #38bdf8; background: #f0f9ff; }
+  .option-item.selected { border-color: #0284c7; background: #e0f2fe; box-shadow: 0 3px 10px rgba(2,132,199,0.12); }
+  .option-item.correct-opt { border-color: #10b981 !important; background: #d1fae5 !important; }
+  .option-item.wrong-opt { border-color: #ef4444 !important; background: #fee2e2 !important; }
+  .opt-marker {
+    min-width: 34px; height: 34px; border-radius: 10px;
+    background: #f1f5f9; color: #334155; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 0.98rem;
+    border: 1.5px solid #cbd5e1;
+  }
+  .option-item.selected .opt-marker { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .opt-label-text { font-size: 0.99rem; line-height: 1.48; font-weight: 600; padding-top: 4px; flex: 1; }
+
+  /* Text Inputs for Isian / Uraian */
+  .input-boxes-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .sub-input-group { background: #f8fafc; padding: 12px; border-radius: 14px; border: 1.5px solid #cbd5e1; }
+  .sub-input-label { font-size: 0.94rem; font-weight: 700; color: #0369a1; margin-bottom: 6px; display: block; }
+  .answer-input, .answer-textarea {
+    width: 100%; padding: 11px 14px; border: 2px solid #94a3b8; border-radius: 12px;
+    font-size: 1rem; font-weight: 600; background: #fff;
+  }
+  .answer-textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+  .answer-input:focus, .answer-textarea:focus { outline: none; border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px; border-radius: 16px; padding: 15px 16px;
+    border-width: 2.5px; border-style: solid; animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+  .feedback-wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+  .feedback-title { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .feedback-exp { font-size: 0.96rem; line-height: 1.55; color: #1e293b; background: rgba(255,255,255,0.9); padding: 11px 13px; border-radius: 10px; margin-top: 6px; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: #ffffff; border-top: 2px solid #e2e8f0;
+    padding: 10px 14px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .bottom-nav-inner { max-width: 840px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Map Grid */
+  .map-grid {
+    display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin-top: 10px;
+  }
+  @media (max-width: 520px) { .map-grid { grid-template-columns: repeat(5, 1fr); } }
+  .map-btn {
+    aspect-ratio: 1; border-radius: 10px; border: 2px solid #cbd5e1;
+    background: #fff; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #334155;
+  }
+  .map-btn.active { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.25); }
+  .map-btn.answered-correct { background: #10b981; color: #fff; border-color: #059669; }
+  .map-btn.answered-wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 22px; max-width: 420px; width: 100%;
+    padding: 24px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    border: 3px solid #fde68a;
+  }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+  /* Result Screen */
+  .score-circle {
+    width: 142px; height: 142px; border-radius: 50%;
+    background: linear-gradient(135deg, #0369a1, #10b981);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 14px auto; border: 6px solid #fef08a; box-shadow: 0 10px 25px rgba(3,105,161,0.3);
+  }
+  .score-val { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+  .score-lbl { font-size: 0.85rem; font-weight: 700; opacity: 0.92; margin-top: 4px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .stat-box { padding: 14px; border-radius: 16px; text-align: center; font-weight: 800; }
+  .stat-correct { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
+  .stat-wrong { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO HEADER -->
+  <div class="hero-card">
+    <div class="hero-badge">ASESMEN SUMATIF AKHIR SEMESTER 1 • KURIKULUM MERDEKA</div>
+    <div class="hero-title">
+      APLIKASI SEDERHANA<br>
+      LATIHAN SOAL ASAS 1<br>
+      SEKOLAH DASAR
+    </div>
+    <div class="hero-sub">Kelas : 5 / 1 • IPAS</div>
+    <div class="hero-year">Tahun Ajaran 2026/2027</div>
+  </div>
+
+  <!-- SCREEN 1: IDENTITAS -->
+  <div id="screen-start" class="card">
+    <h2 style="text-align:center; color:#0369a1; margin-bottom:6px; font-size:1.25rem;">Data Peserta Latihan</h2>
+    <p style="text-align:center; color:#64748b; font-size:0.92rem; margin-bottom:16px;">Isi nama lengkap dan kelasmu sebelum memulai latihan soal.</p>
+
+    <div class="info-pills">
+      <span class="pill">🔬 45 Soal (20 Pilgan, 20 Isian, 5 Uraian)</span>
+      <span class="pill">⏱️ Waktu 120 Menit (02:00:00)</span>
+      <span class="pill">🔊 Efek Suara Otomatis</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-nama">Nama Lengkap :</label>
+      <input type="text" id="input-nama" class="form-input" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="input-kelas">Kelas :</label>
+      <input type="text" id="input-kelas" class="form-input" value="V (Lima)" placeholder="Contoh: V A / V B" autocomplete="off">
+    </div>
+    <p id="start-error" style="color:#dc2626; font-weight:700; font-size:0.9rem; margin-bottom:12px; display:none;">⚠️ Harap isi Nama Lengkap dan Kelas terlebih dahulu!</p>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 Mulai Mengerjakan Soal</button>
+  </div>
+
+  <!-- SCREEN 2: EXAM -->
+  <div id="screen-exam" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div id="disp-student" style="font-weight:800; font-size:0.9rem; color:#0f172a;">Siswa</div>
+        <div id="disp-progress" style="font-size:0.8rem; color:#64748b; font-weight:700;">Terjawab: 0 / 45</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="toggleMap()">🗺️ Peta Soal</button>
+        <div id="timer-display" class="timer-box">⏱️ 02:00:00</div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Map -->
+    <div id="question-map-card" class="card hidden" style="padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#0369a1; font-size:0.95rem;">Peta Nomor Soal (1 – 45)</strong>
+        <button class="btn btn-sm btn-outline" onclick="toggleMap()">Tutup ✕</button>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; margin-top:6px; font-weight:700;">
+        <span style="color:#059669;">■ Benar</span>
+        <span style="color:#dc2626;">■ Salah</span>
+        <span style="color:#64748b;">□ Belum Dijawab</span>
+      </div>
+      <div id="map-grid" class="map-grid"></div>
+    </div>
+
+    <!-- Question Container -->
+    <div id="question-card" class="card"></div>
+  </div>
+
+  <!-- SCREEN 3: RESULT -->
+  <div id="screen-result" class="card hidden">
+    <h2 style="text-align:center; color:#0369a1; font-size:1.35rem;">🏆 Hasil Latihan ASAS 1 IPAS</h2>
+    <p id="res-identity" style="text-align:center; font-weight:700; color:#475569; margin-top:4px;"></p>
+
+    <div class="score-circle">
+      <div class="score-val" id="res-score">0</div>
+      <div class="score-lbl">NILAI AKHIR</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box stat-correct">
+        <div style="font-size:1.6rem;" id="res-correct">0</div>
+        <div>Jawaban Benar</div>
+      </div>
+      <div class="stat-box stat-wrong">
+        <div style="font-size:1.6rem;" id="res-wrong">0</div>
+        <div>Jawaban Salah</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" onclick="toggleFullReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Ulangi Latihan Dari Awal</button>
+    </div>
+
+    <div id="full-review-container" class="hidden" style="margin-top:20px; border-top:2px dashed #cbd5e1; padding-top:16px;"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div id="bottom-nav" class="bottom-nav hidden">
+  <div class="bottom-nav-inner">
+    <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+    <button id="btn-finish" class="btn btn-danger" onclick="openConfirmModal()">🏁 Selesai</button>
+    <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">Berikutnya ➡️</button>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirm-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="font-size:2.6rem; margin-bottom:8px;">🤔</div>
+    <h3 style="color:#0f172a; font-size:1.15rem; line-height:1.4;">Apakah anda yakin akan mengumpulkan jawaban?</h3>
+    <p id="modal-unanswered-info" style="color:#64748b; font-size:0.9rem; margin-top:8px;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-warning" onclick="closeConfirmModal()">Teliti Jawaban Lagi</button>
+      <button class="btn btn-success" onclick="submitQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Web Audio API Synthesizer (No external audio files)
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playSound(isCorrect) {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.29);
+      });
+    } else {
+      [300, 220].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+        gain.gain.setValueAtTime(0.18, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.29);
+      });
+    }
+  } catch (e) {}
+}
+
+// 45 Soal Presisi Mengikuti Kisi-Kisi ASAS 1 IPAS Kelas 5 (TA 2026/2027)
+const questions = [
+  // === PILIHAN GANDA (Nomor 1 - 20) ===
+  {
+    num: 1, type: 'PG', cognitive: 'L3', topic: 'Cahaya',
+    stimulus: `<svg viewBox="0 0 280 95" width="265" height="90" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="87" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <rect x="95" y="18" width="90" height="65" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+      <line x1="95" y1="42" x2="185" y2="42" stroke="#0284c7" stroke-width="1.5"/>
+      <line x1="160" y1="12" x2="140" y2="42" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+      <line x1="140" y1="42" x2="128" y2="76" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+      <text x="140" y="90" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Pensil dalam Gelas Berisi Air</text>
+    </svg><div class="stimulus-caption">Ilustrasi Percobaan Pensil di Dalam Gelas Berisi Air</div>`,
+    text: `Perhatikan ilustrasi percobaan tersebut! Ketika sebatang pensil dimasukkan ke dalam gelas bening yang berisi air, pensil tampak seolah-olah patah atau bengkok di batas permukaan air. Peristiwa ini membuktikan sifat cahaya yaitu ....`,
+    options: [
+      `Cahaya dapat dibiaskan`,
+      `Cahaya dapat dipantulkan sempurna`,
+      `Cahaya tidak dapat menembus benda bening`,
+      `Cahaya merambat melingkar di dalam air`
+    ],
+    answer: 0,
+    explanation: `Pensil terlihat bengkok saat dicelupkan ke air karena cahaya merambat melalui dua medium dengan kerapatan berbeda (udara dan air), sehingga mengalami <b>pembiasan (refraksi)</b>.`
+  },
+  {
+    num: 2, type: 'PG', cognitive: 'L3', topic: 'Bunyi',
+    text: `Rani berteriak di depan dinding tebing batu yang tinggi, lalu beberapa detik kemudian terdengar kembali suara teriakannya secara utuh dan jelas setelah suara aslinya selesai diucapkan. Peristiwa tersebut membuktikan sifat bunyi yaitu ....`,
+    options: [
+      `Bunyi dapat dipantulkan sehingga menghasilkan gema`,
+      `Bunyi tidak dapat merambat melalui gas di udara`,
+      `Bunyi diserap seluruhnya oleh permukaan batu keras`,
+      `Bunyi hanya merambat di ruang hampa udara`
+    ],
+    answer: 0,
+    explanation: `Permukaan keras seperti tebing batu memantulkan gelombang bunyi. Pantulan bunyi yang terdengar lengkap setelah bunyi asli selesai disebut <b>gema</b>.`
+  },
+  {
+    num: 3, type: 'PG', cognitive: 'L4', topic: 'Sistem Penglihatan',
+    stimulus: `<svg viewBox="0 0 280 95" width="265" height="90" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="87" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+      <ellipse cx="140" cy="48" rx="68" ry="30" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+      <circle cx="140" cy="48" r="21" fill="#0284c7"/>
+      <circle cx="140" cy="48" r="10" fill="#0f172a"/>
+      <line x1="140" y1="48" x2="215" y2="25" stroke="#dc2626" stroke-width="2"/>
+      <text x="235" y="28" font-size="10" font-weight="800" fill="#dc2626">Bagian X</text>
+      <text x="140" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#78350f">Bagian X mengecil saat cahaya terang & membesar saat gelap</text>
+    </svg>`,
+    text: `Perhatikan ilustrasi bagian mata yang ditunjuk huruf <b>X</b>! Saat berada di tempat yang sangat terang bagian X akan mengecil, sedangkan di tempat gelap bagian X akan membesar. Nama bagian mata X beserta fungsinya adalah ....`,
+    options: [
+      `Pupil, berfungsi mengatur banyaknya cahaya yang masuk ke dalam mata`,
+      `Retina, berfungsi menyalurkan getaran suara menuju ke otak`,
+      `Kornea, berfungsi menghasilkan air mata untuk membasahi kelopak`,
+      `Sklera, berfungsi memutar bola mata ke kiri dan ke kanan`
+    ],
+    answer: 0,
+    explanation: `Bagian bulat hitam di tengah iris adalah <b>pupil</b>, yang berfungsi <b>mengatur jumlah cahaya yang masuk ke mata</b> (mengecil saat terang, melebar saat redup).`
+  },
+  {
+    num: 4, type: 'PG', cognitive: 'L4', topic: 'Sistem Pendengaran',
+    table: `<table class="data-table">
+      <tr><th>No</th><th>Nama Bagian Telinga</th><th>Letak Bagian Telinga</th></tr>
+      <tr><td>1</td><td>Daun telinga</td><td>Telinga bagian luar</td></tr>
+      <tr><td>2</td><td>Tulang pendengaran (martil, landasan, sanggurdi)</td><td>Telinga bagian tengah</td></tr>
+      <tr><td>3</td><td>Rumah siput (koklea)</td><td>Telinga bagian luar</td></tr>
+      <tr><td>4</td><td>Saluran eustachius</td><td>Telinga bagian dalam</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel bagian telinga manusia tersebut, pasangan nama bagian telinga dan letaknya yang <b>tepat</b> ditunjukkan oleh nomor ....`,
+    options: [
+      `(1) dan (2)`,
+      `(1) dan (3)`,
+      `(2) dan (4)`,
+      `(3) dan (4)`
+    ],
+    answer: 0,
+    explanation: `<b>Daun telinga (1)</b> berada di telinga luar dan <b>tulang pendengaran (2)</b> berada di telinga tengah. Adapun rumah siput berada di telinga dalam dan saluran eustachius di telinga tengah.`
+  },
+  {
+    num: 5, type: 'PG', cognitive: 'L5', topic: 'Gangguan Penglihatan',
+    text: `Dito duduk di bangku barisan paling belakang di kelas. Ia mengeluh tulisan guru di papan tulis tampak buram, tetapi ia dapat membaca buku di mejanya dengan sangat jelas. Gangguan penglihatan yang dialami Dito dan jenis lensa kacamata yang tepat untuk mengatasinya adalah ....`,
+    options: [
+      `Miopi (rabun jauh), dibantu dengan kacamata berlensa cekung (negatif)`,
+      `Hipermetropi (rabun dekat), dibantu dengan kacamata berlensa cembung (positif)`,
+      `Presbiopi (mata tua), dibantu dengan kacamata berlensa silinder`,
+      `Buta warna, dibantu dengan kacamata berlensa datar bening`
+    ],
+    answer: 0,
+    explanation: `Tidak mampu melihat benda jauh dengan jelas merupakan ciri <b>miopi (rabun jauh)</b> karena bayangan jatuh di depan retina, sehingga ditolong menggunakan <b>lensa cekung (negatif)</b>.`
+  },
+  {
+    num: 6, type: 'PG', cognitive: 'L4', topic: 'Jaring-Jaring Makanan',
+    stimulus: `<svg viewBox="0 0 300 100" width="285" height="95" style="max-width:100%;">
+      <rect x="4" y="4" width="292" height="92" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="45" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">🌾 Padi</text>
+      <text x="90" y="55" font-size="14">➡️</text>
+      <text x="135" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">🐁 Tikus</text>
+      <text x="135" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">🦗 Belalang</text>
+      <text x="180" y="55" font-size="14">➡️</text>
+      <text x="235" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">🐍 Ular</text>
+      <text x="235" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">🐸 Katak</text>
+    </svg><div class="stimulus-caption">Skema Jaring-Jaring Makanan Ekosistem Sawah</div>`,
+    text: `Perhatikan skema jaring-jaring makanan ekosistem sawah tersebut! Peran <b>ular</b> dan <b>katak</b> dalam jaring-jaring makanan tersebut adalah ....`,
+    options: [
+      `Konsumen tingkat II (karnivora)`,
+      `Produsen penghasil makanan utama`,
+      `Konsumen tingkat I (herbivora)`,
+      `Pengurai (dekomposer) sisa makhluk hidup`
+    ],
+    answer: 0,
+    explanation: `Padi berperan sebagai produsen; tikus dan belalang sebagai konsumen tingkat I; sedangkan <b>ular dan katak memakan konsumen tingkat I sehingga berperan sebagai konsumen tingkat II</b>.`
+  },
+  {
+    num: 7, type: 'PG', cognitive: 'L3', topic: 'Komponen Biotik Abiotik',
+    table: `<table class="data-table">
+      <tr><th>No</th><th>Komponen Ekosistem</th><th>No</th><th>Komponen Ekosistem</th></tr>
+      <tr><td>1</td><td>Teratai dan ikan mas</td><td>4</td><td>Batu kerikil dan pasir</td></tr>
+      <tr><td>2</td><td>Air kolam dan cahaya matahari</td><td>5</td><td>Katak dan ganggang hijau</td></tr>
+      <tr><td>3</td><td>Suhu udara dan tanah</td><td>6</td><td>Oksigen terlarut</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel komponen ekosistem kolam tersebut, kelompok yang merupakan <b>komponen biotik</b> (makhluk hidup) ditunjukkan oleh nomor ....`,
+    options: [
+      `(1) dan (5)`,
+      `(2) dan (3)`,
+      `(3) dan (4)`,
+      `(4) dan (6)`
+    ],
+    answer: 0,
+    explanation: `<b>Komponen biotik</b> adalah komponen hidup dalam ekosistem, yaitu <b>teratai, ikan mas (1), katak, dan ganggang hijau (5)</b>.`
+  },
+  {
+    num: 8, type: 'PG', cognitive: 'L5', topic: 'Transformasi Antar Makhluk Hidup',
+    text: `Pada sebuah jaring-jaring makanan di kebun terdapat tanaman sawi, ulat, burung pipit, dan burung elang. Apabila petani menyemprotkan pestisida secara berlebihan sehingga populasi <b>ulat</b> musnah seluruhnya, dampak yang paling tepat terjadi pada peran makhluk hidup lainnya adalah ....`,
+    options: [
+      `Populasi burung pipit menurun karena kekurangan makanan, sedangkan tanaman sawi tumbuh subur`,
+      `Populasi burung pipit meningkat pesat karena memiliki banyak persediaan makanan`,
+      `Tanaman sawi ikut punah karena tidak ada lagi ulat yang memakan daunnya`,
+      `Populasi burung elang bertambah banyak karena jumlah burung pipit melimpah`
+    ],
+    answer: 0,
+    explanation: `Jika ulat habis, <b>burung pipit kehilangan sumber makanannya sehingga populasinya menurun</b>, sementara tanaman sawi tidak dimakan ulat sehingga tumbuh subur.`
+  },
+  {
+    num: 9, type: 'PG', cognitive: 'L2', topic: 'Transformasi Antar Makhluk Hidup',
+    text: `Tumbuhan hijau menyerap energi cahaya matahari untuk membuat makanan melalui fotosintesis. Ketika kelinci memakan daun tumbuhan hijau tersebut, terjadi proses perpindahan (transformasi) energi ke tingkat trofik yang lebih tinggi, yaitu ....`,
+    options: [
+      `Energi kimia pada tumbuhan berpindah menjadi energi kimia dan energi gerak pada kelinci`,
+      `Energi listrik pada tumbuhan berubah menjadi energi cahaya pada tubuh kelinci`,
+      `Energi bunyi pada kelinci berubah menjadi energi panas pada akar tumbuhan`,
+      `Energi magnet pada tanah berpindah seluruhnya ke bulu kelinci`
+    ],
+    answer: 0,
+    explanation: `Energi cahaya matahari disimpan tumbuhan sebagai <b>energi kimia</b>, lalu berpindah saat dimakan konsumen (kelinci) menjadi energi kimia dan energi gerak untuk beraktivitas.`
+  },
+  {
+    num: 10, type: 'PG', cognitive: 'L4', topic: 'Ekosistem',
+    table: `<table class="data-table">
+      <tr><th>No</th><th>Aktivitas Manusia</th></tr>
+      <tr><td>1</td><td>Menangkap ikan di sungai menggunakan racun putas dan setrum listrik</td></tr>
+      <tr><td>2</td><td>Melakukan reboisasi pada lahan hutan yang gundul</td></tr>
+      <tr><td>3</td><td>Menebang pohon hutan secara liar dan membakar lahan untuk perkebunan</td></tr>
+      <tr><td>4</td><td>Membuat taman kota dan melindungi satwa langka di suaka margasatwa</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel aktivitas manusia tersebut, faktor yang menyebabkan keharmonisan dan keseimbangan ekosistem menjadi <b>rusak</b> ditunjukkan oleh nomor ....`,
+    options: [
+      `(1) dan (3)`,
+      `(1) dan (2)`,
+      `(2) dan (4)`,
+      `(3) dan (4)`
+    ],
+    answer: 0,
+    explanation: `Menangkap ikan dengan racun/setrum <b>(1)</b> dan penebangan liar serta pembakaran hutan <b>(3)</b> merusak habitat dan memutus rantai makanan ekosistem.`
+  },
+  {
+    num: 11, type: 'PG', cognitive: 'L4', topic: 'Magnet',
+    stimulus: `<svg viewBox="0 0 280 95" width="265" height="90" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="87" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+      <line x1="140" y1="8" x2="140" y2="32" stroke="#334155" stroke-width="4"/>
+      <rect x="105" y="32" width="70" height="18" rx="4" fill="#dc2626"/>
+      <text x="140" y="44" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">ELEKTROMAGNET</text>
+      <rect x="112" y="53" width="56" height="24" rx="3" fill="#64748b"/>
+      <text x="140" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Besi Tua</text>
+      <text x="140" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Katrol Pengangkat Besi Rongsokan</text>
+    </svg>`,
+    text: `Perhatikan gambar alat katrol pengangkat besi di pabrik pengolahan logam tersebut! Pemanfaatan gaya magnet pada alat tersebut bekerja menggunakan prinsip ....`,
+    options: [
+      `Elektromagnet yang sifat kemagnetannya dapat dinyalakan dan dimatikan dengan arus listrik`,
+      `Magnet alam permanen yang selalu menempel dan tidak pernah bisa dilepaskan`,
+      `Gaya gesek karet ban yang menarik benda plastik dan kayu`,
+      `Gaya gravitasi bumi yang mendorong besi terbang ke udara`
+    ],
+    answer: 0,
+    explanation: `Katrol pengangkat besi rongsokan menggunakan <b>elektromagnet</b> sehingga besi dapat diangkat saat arus listrik dialirkan dan dilepaskan kembali saat arus diputus.`
+  },
+  {
+    num: 12, type: 'PG', cognitive: 'L5', topic: 'Energi Listrik',
+    stimulus: `<svg viewBox="0 0 280 95" width="265" height="90" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="87" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+      <rect x="35" y="25" width="210" height="50" rx="8" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="35" y1="50" x2="245" y2="50" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="24" y="40" width="22" height="20" fill="#0284c7"/><text x="35" y="53" text-anchor="middle" font-size="8" fill="#fff" font-weight="800">BAT</text>
+      <circle cx="140" cy="25" r="10" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="140" y="28" text-anchor="middle" font-size="8" font-weight="800">L1</text>
+      <circle cx="140" cy="50" r="10" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="140" y="53" text-anchor="middle" font-size="8" font-weight="800">L2</text>
+    </svg><div class="stimulus-caption">Gambar Rangkaian Listrik Bercabang (L1 dan L2)</div>`,
+    text: `Perhatikan gambar rangkaian listrik tersebut! Ciri utama yang dimiliki oleh rangkaian listrik tersebut adalah ....`,
+    options: [
+      `Disusun secara bercabang (paralel), sehingga jika lampu L1 padam maka lampu L2 tetap menyala`,
+      `Disusun secara berderet tanpa cabang (seri), sehingga nyala lampu sangat redup`,
+      `Membutuhkan kabel yang jauh lebih sedikit dibandingkan rangkaian seri`,
+      `Jika salah satu lampu dilepas, seluruh aliran listrik ke lampu lain langsung terputus`
+    ],
+    answer: 0,
+    explanation: `Gambar menunjukkan kabel bercabang pada lampu L1 dan L2 yang merupakan ciri <b>rangkaian paralel</b>: tiap lampu mendapat tegangan penuh dan jika satu mati, lampu lain tetap menyala.`
+  },
+  {
+    num: 13, type: 'PG', cognitive: 'L4', topic: 'Perubahan Energi Listrik',
+    text: `Saat cuaca siang hari terasa sangat panas di ruang tamu, Ibu menyalakan sebuah perangkat elektronik sehingga udara di ruangan terasa sejuk berembus. Perangkat teknologi yang digunakan Ibu beserta perubahan energinya adalah ....`,
+    options: [
+      `Kipas angin, mengubah energi listrik menjadi energi gerak`,
+      `Setrika listrik, mengubah energi listrik menjadi energi bunyi`,
+      `Lampu belajar, mengubah energi listrik menjadi energi kimia`,
+      `Televisi, mengubah energi gerak menjadi energi panas`
+    ],
+    answer: 0,
+    explanation: `<b>Kipas angin</b> memanfaatkan motor listrik untuk memutar baling-baling sehingga mengubah <b>energi listrik menjadi energi gerak</b>.`
+  },
+  {
+    num: 14, type: 'PG', cognitive: 'L3', topic: 'Perubahan Energi Listrik',
+    text: `Ayah menggunakan <b>penanak nasi listrik (rice cooker)</b> untuk menanak beras menjadi nasi hangat di dapur. Perubahan bentuk energi yang terjadi pada perangkat tersebut adalah ....`,
+    options: [
+      `Energi listrik menjadi energi panas`,
+      `Energi listrik menjadi energi bunyi`,
+      `Energi gerak menjadi energi cahaya`,
+      `Energi kimia menjadi energi angin`
+    ],
+    answer: 0,
+    explanation: `Elemen pemanas di dalam <i>rice cooker</i> mengubah <b>energi listrik menjadi energi panas</b> untuk memasak nasi.`
+  },
+  {
+    num: 15, type: 'PG', cognitive: 'L4', topic: 'Mitigasi Perubahan Iklim',
+    text: `Sampah organik sisa makanan dan dedaunan yang menumpuk di tempat pembuangan akhir menghasilkan gas metana yang memicu efek rumah kaca. Cara pengolahan sampah organik yang paling tepat untuk mengurangi emisi gas rumah kaca tersebut adalah ....`,
+    options: [
+      `Mengolah sampah organik menjadi pupuk kompos untuk menyuburkan tanaman`,
+      `Membakar seluruh tumpukan sampah di halaman terbuka setiap sore`,
+      `Membuang sampah organik ke aliran sungai agar terbawa arus ke laut`,
+      `Menimbun sampah organik bersama kantong plastik di dalam tanah`
+    ],
+    answer: 0,
+    explanation: `Mengolah sampah organik menjadi <b>pupuk kompos</b> mencegah pembusukan liar penghasil gas metana sekaligus mengurangi pembakaran sampah.`
+  },
+  {
+    num: 16, type: 'PG', cognitive: 'L3', topic: 'Struktur Lapisan Bumi',
+    table: `<table class="data-table">
+      <tr><th>No</th><th>Nama Selat</th><th>Pulau yang Dihubungkan / Dipisahkan</th></tr>
+      <tr><td>1</td><td>Selat Sunda</td><td>Pulau Jawa dan Pulau Sumatra</td></tr>
+      <tr><td>2</td><td>Selat Bali</td><td>Pulau Jawa dan Pulau Bali</td></tr>
+      <tr><td>3</td><td>Selat Makassar</td><td>Pulau Sumatra dan Pulau Kalimantan</td></tr>
+      <tr><td>4</td><td>Selat Malaka</td><td>Pulau Sulawesi dan Pulau Papua</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel kenampakan perairan di Indonesia tersebut, pasangan nama selat dan pulau yang tepat ditunjukkan oleh nomor ....`,
+    options: [
+      `(1) dan (2)`,
+      `(1) dan (3)`,
+      `(2) dan (4)`,
+      `(3) dan (4)`
+    ],
+    answer: 0,
+    explanation: `<b>Selat Sunda (1)</b> memisahkan/menghubungkan Pulau Jawa dan Sumatra, serta <b>Selat Bali (2)</b> memisahkan Pulau Jawa dan Bali.`
+  },
+  {
+    num: 17, type: 'PG', cognitive: 'L3', topic: 'Struktur Lapisan Bumi',
+    stimulus: `<svg viewBox="0 0 280 105" width="265" height="98" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="97" rx="12" fill="#0f172a"/>
+      <rect x="14" y="12" width="252" height="16" rx="4" fill="#1e3a8a"/><text x="140" y="23" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">4. Termosfer / Eksosfer</text>
+      <rect x="14" y="31" width="252" height="16" rx="4" fill="#0369a1"/><text x="140" y="42" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">3. Mesosfer</text>
+      <rect x="14" y="50" width="252" height="18" rx="4" fill="#0284c7"/><text x="140" y="62" text-anchor="middle" font-size="9" fill="#fef08a" font-weight="800">2. Stratosfer (Terdapat Lapisan X)</text>
+      <rect x="14" y="71" width="252" height="22" rx="4" fill="#38bdf8"/><text x="140" y="85" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="800">1. Troposfer (Tempat Cuaca & Awan)</text>
+    </svg>`,
+    text: `Perhatikan gambar urutan lapisan atmosfer bumi tersebut! Lapisan udara nomor 2 (<b>stratosfer</b>) mengandung lapisan pelindung <b>X</b> yang sangat penting bagi makhluk hidup di bumi karena berfungsi menyerap radiasi sinar ultraviolet matahari. Lapisan X tersebut adalah ....`,
+    options: [
+      `Lapisan ozon`,
+      `Lapisan magma`,
+      `Lapisan kerak benua`,
+      `Lapisan hidrosfer`
+    ],
+    answer: 0,
+    explanation: `Di dalam lapisan <b>stratosfer</b> terdapat <b>lapisan ozon ($O_3$)</b> yang menyerap sebagian besar radiasi sinar ultraviolet (UV) berbahaya dari matahari.`
+  },
+  {
+    num: 18, type: 'PG', cognitive: 'L2', topic: 'Siklus Air',
+    text: `Air laut, sungai, dan danau menguap karena panas sinar matahari membentuk uap air. Di langit yang bersuhu dingin, uap air tersebut berubah menjadi titik-titik air yang berkumpul membentuk awan, lalu jatuh kembali ke bumi sebagai hujan. Proses perubahan uap air menjadi titik-titik air pembentuk awan disebut ....`,
+    options: [
+      `Kondensasi (pengembunan)`,
+      `Evaporasi (penguapan)`,
+      `Infiltrasi (peresapan ke tanah)`,
+      `Transpirasi (penguapan tumbuhan)`
+    ],
+    answer: 0,
+    explanation: `Perubahan wujud uap air menjadi titik-titik air pembentuk awan akibat suhu dingin di atmosfer disebut <b>kondensasi (pengembunan)</b>.`
+  },
+  {
+    num: 19, type: 'PG', cognitive: 'L3', topic: 'Struktur Bumi',
+    stimulus: `<svg viewBox="0 0 260 95" width="245" height="90" style="max-width:100%;">
+      <rect x="4" y="4" width="252" height="87" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <circle cx="130" cy="48" r="38" fill="#9a3412"/>
+      <circle cx="130" cy="48" r="32" fill="#ea580c"/>
+      <circle cx="130" cy="48" r="20" fill="#facc15"/>
+      <circle cx="130" cy="48" r="9" fill="#fef9c3"/>
+      <text x="130" y="90" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9a3412">Penampang Lapisan Bumi (Luar ke Dalam)</text>
+    </svg>`,
+    text: `Perhatikan ilustrasi penampang struktur bumi tersebut! Urutan lapisan penyusun bumi mulai dari lapisan <b>paling luar menuju ke bagian paling dalam</b> yang benar adalah ....`,
+    options: [
+      `Kerak bumi – Mantel bumi – Inti luar – Inti dalam`,
+      `Inti dalam – Inti luar – Mantel bumi – Kerak bumi`,
+      `Mantel bumi – Kerak bumi – Inti dalam – Inti luar`,
+      `Inti luar – Kerak bumi – Mantel bumi – Inti dalam`
+    ],
+    answer: 0,
+    explanation: `Urutan lapisan struktur bumi dari luar ke dalam adalah: <b>Kerak bumi (crust) → Mantel bumi (mantle) → Inti luar (outer core) → Inti dalam (inner core)</b>.`
+  },
+  {
+    num: 20, type: 'PG', cognitive: 'L3', topic: 'Struktur Bumi',
+    text: `Lempeng-lempeng tektonik penyusun kerak bumi selalu bergerak perlahan akibat arus konveksi magma panas di lapisan mantel bumi. Kesimpulan dampak peristiwa alam yang terjadi apabila dua lempeng bumi saling bertumbukan atau bergeser secara tiba-tiba adalah ....`,
+    options: [
+      `Terjadinya gempa bumi tektonik dan terbentuknya pegunungan lipatan`,
+      `Terjadinya gerhana bulan total setiap malam purnama`,
+      `Berkurangnya kadar oksigen di seluruh lautan dunia`,
+      `Berhentinya rotasi bumi pada porosnya selama berhari-hari`
+    ],
+    answer: 0,
+    explanation: `Pergerakan dan tumbukan lempeng tektonik menyebabkan pelepasan energi berupa <b>gempa bumi tektonik</b> serta membentuk kenampakan <b>pegunungan dan palung laut</b>.`
+  },
+
+  // === ISIAN SINGKAT (Nomor 21 - 40) ===
+  {
+    num: 21, type: 'Isian', cognitive: 'L3', topic: 'Sifat Cahaya',
+    text: `Cahaya senter yang dinyalakan di ruangan gelap tampak memancar lurus, dan cahaya matahari yang masuk melalui celah jendela kamar membentuk berkas garis lurus. Peristiwa sehari-hari tersebut menunjukkan sifat cahaya yaitu cahaya ....`,
+    fields: [{ label: 'Sifat cahaya yang ditunjukkan:', accepted: ['merambat lurus', 'cahaya merambat lurus'] }],
+    explanation: `Berkas sinar lampu senter maupun cahaya matahari dari celah ventilasi membuktikan bahwa <b>cahaya merambat lurus</b>.`
+  },
+  {
+    num: 22, type: 'Isian', cognitive: 'L3', topic: 'Sistem Penglihatan',
+    stimulus: `<svg viewBox="0 0 260 85" width="245" height="80" style="max-width:100%;">
+      <rect x="4" y="4" width="252" height="77" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+      <text x="130" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Selaput Bening Pelindung Bagian Depan Mata</text>
+      <text x="130" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Berfungsi meneruskan cahaya yang masuk ke dalam mata</text>
+    </svg>`,
+    text: `Berdasarkan petunjuk bagian mata tersebut, bagian terluar bola mata yang bening dan berfungsi melindungi bagian depan mata serta meneruskan cahaya masuk disebut ....`,
+    fields: [{ label: 'Nama bagian mata yang dimaksud:', accepted: ['kornea', 'kornea mata'] }],
+    explanation: `<b>Kornea</b> adalah selaput bening transparan di bagian depan mata yang melindungi mata dan meneruskan cahaya masuk ke pupil.`
+  },
+  {
+    num: 23, type: 'Isian', cognitive: 'L2', topic: 'Sistem Penglihatan',
+    text: `Kakek sudah berusia 65 tahun sehingga daya akomodasi lensa matanya berkurang. Akibatnya, Kakek tidak dapat melihat benda jarak jauh maupun membaca tulisan jarak dekat dengan jelas tanpa kacamata berlensa rangkap. Gangguan penglihatan yang dialami Kakek disebut ....`,
+    fields: [{ label: 'Nama gangguan penglihatan pada usia lanjut:', accepted: ['presbiopi', 'mata tua', 'presbiopia'] }],
+    explanation: `<b>Presbiopi (mata tua)</b> adalah gangguan penglihatan akibat berkurangnya elastisitas lensa mata pada usia lanjut sehingga sulit melihat jauh maupun dekat.`
+  },
+  {
+    num: 24, type: 'Isian', cognitive: 'L2', topic: 'Bunyi',
+    text: `Telinga manusia normal hanya mampu mendengar bunyi dengan frekuensi antara 20 Hz hingga 20.000 Hz. Jenis frekuensi bunyi yang dapat didengar oleh manusia tersebut dinamakan bunyi ....`,
+    fields: [{ label: 'Nama jenis frekuensi bunyi (20–20.000 Hz):', accepted: ['audiosonik', 'bunyi audiosonik'] }],
+    explanation: `Bunyi berfrekuensi 20–20.000 Hz yang dapat didengar manusia disebut <b>audiosonik</b> (di bawah 20 Hz adalah infrasonik, di atas 20.000 Hz adalah ultrasonik).`
+  },
+  {
+    num: 25, type: 'Isian', cognitive: 'L2', topic: 'Sistem Pendengaran',
+    text: `Bagian telinga tengah berupa selaput tipis yang akan bergetar ketika menerima gelombang bunyi dari liang telinga adalah ....`,
+    fields: [{ label: 'Nama selaput tipis pada telinga tengah:', accepted: ['gendang telinga', 'membran timpani', 'selaput gendang'] }],
+    explanation: `<b>Gendang telinga (membran timpani)</b> berfungsi menangkap gelombang suara dari saluran telinga luar dan mengubahnya menjadi getaran.`
+  },
+  {
+    num: 26, type: 'Isian', cognitive: 'L3', topic: 'Jaring-Jaring Makanan',
+    stimulus: `<svg viewBox="0 0 280 75" width="265" height="70" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="67" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="140" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">🌿 Rumput ➡️ 🐇 Kelinci ➡️ 🦊 Rubah ➡️ 🍄 Jamur</text>
+    </svg>`,
+    text: `Perhatikan skema aliran energi tersebut! Makhluk hidup yang berperan sebagai <b>pengurai (dekomposer)</b> sisa-sisa makhluk hidup yang telah mati adalah ....`,
+    fields: [{ label: 'Makhluk hidup yang berperan sebagai pengurai:', accepted: ['jamur', 'jamur dan bakteri'] }],
+    explanation: `<b>Jamur</b> (bersama bakteri tanah) berperan sebagai <b>pengurai (dekomposer)</b> yang menguraikan bangkai makhluk hidup menjadi zat hara bagi tanah.`
+  },
+  {
+    num: 27, type: 'Isian', cognitive: 'L3', topic: 'Jaring-Jaring Makanan',
+    table: `<table class="data-table">
+      <tr><th>Organisme Ekosistem</th></tr>
+      <tr><td>Fitoplankton, Zooplankton, Ikan Kecil, Ikan Tongkol, Rumput Laut</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel organisme ekosistem laut tersebut, kelompokkan organisme yang berperan sebagai <b>produsen</b> dan <b>konsumen</b> ke dalam dua kotak di bawah ini!`,
+    fields: [
+      { label: '1. Kelompok Produsen (penghasil makanan sendiri):', keywords: ['fitoplankton', 'rumput laut'] },
+      { label: '2. Kelompok Konsumen (pemakan organisme lain):', keywords: ['zooplankton', 'ikan'] }
+    ],
+    explanation: `<b>Produsen</b> di laut adalah <b>fitoplankton dan rumput laut</b> karena mampu berfotosintesis; sedangkan <b>konsumen</b> adalah <b>zooplankton, ikan kecil, dan ikan tongkol</b>.`
+  },
+  {
+    num: 28, type: 'Isian', cognitive: 'L2', topic: 'Ekosistem',
+    text: `Dalam suatu ekosistem, tumbuhan hijau mampu membuat makanannya sendiri melalui proses fotosintesis dengan bantuan cahaya matahari. Oleh karena itu, tumbuhan hijau berperan sebagai ....`,
+    fields: [{ label: 'Peran tumbuhan hijau dalam ekosistem:', accepted: ['produsen'] }],
+    explanation: `Makhluk hidup yang dapat menghasilkan makanan sendiri melalui fotosintesis disebut <b>produsen</b>.`
+  },
+  {
+    num: 29, type: 'Isian', cognitive: 'L3', topic: 'Ekosistem',
+    text: `Di ekosistem sawah terdapat rantai makanan: <em>Padi → Tikus → Ular → Elang</em>. Apabila ular banyak diburu manusia hingga populasinya berkurang drastis, maka populasi hama .... akan meningkat pesat dan merusak tanaman padi petani.`,
+    fields: [{ label: 'Hewan hama yang populasinya meningkat pesat:', accepted: ['tikus', 'hama tikus'] }],
+    explanation: `Jika pemangsa utamanya (ular) berkurang, maka populasi <b>tikus</b> akan meningkat tajam dan merugikan petani padi.`
+  },
+  {
+    num: 30, type: 'Isian', cognitive: 'L2', topic: 'Ekosistem',
+    stimulus: `<svg viewBox="0 0 280 80" width="265" height="75" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="72" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+      <text x="140" y="38" text-anchor="middle" font-size="24">🏭🛢️➡️🌊🐟💀</text>
+      <text x="140" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">Pipa pabrik mengalirkan limbah cair beracun ke sungai</text>
+    </svg>`,
+    text: `Perhatikan gambar peristiwa kerusakan lingkungan tersebut! Faktor aktivitas manusia yang merusak keseimbangan ekosistem perairan pada gambar adalah pembuangan .... ke sungai.`,
+    fields: [{ label: 'Faktor perusak ekosistem pada gambar:', accepted: ['limbah', 'limbah pabrik', 'limbah industri', 'sampah dan limbah', 'limbah cair'] }],
+    explanation: `Gambar menunjukkan pembuangan <b>limbah pabrik (limbah industri)</b> secara langsung ke sungai yang meracuni ikan dan biota air.`
+  },
+  {
+    num: 31, type: 'Isian', cognitive: 'L3', topic: 'Magnet',
+    stimulus: `<svg viewBox="0 0 240 85" width="225" height="80" style="max-width:100%;">
+      <rect x="4" y="4" width="232" height="77" rx="12" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+      <circle cx="120" cy="40" r="24" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+      <polygon points="120,20 124,40 116,40" fill="#dc2626"/>
+      <polygon points="120,60 124,40 116,40" fill="#3b82f6"/>
+      <text x="120" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Kompas Penunjuk Arah Mata Angin</text>
+    </svg>`,
+    text: `Perhatikan gambar alat penunjuk arah (kompas) tersebut! Bentuk magnet yang digunakan pada jarum kompas adalah magnet ....`,
+    fields: [{ label: 'Bentuk magnet yang digunakan pada kompas:', accepted: ['magnet jarum', 'jarum'] }],
+    explanation: `Kompas menggunakan <b>magnet jarum</b> yang tipis dan ringan agar mudah berputar menunjuk arah utara dan selatan bumi.`
+  },
+  {
+    num: 32, type: 'Isian', cognitive: 'L3', topic: 'Magnet',
+    table: `<table class="data-table">
+      <tr><th>Daftar Benda</th></tr>
+      <tr><td>Paku besi, Pensil kayu, Jarum baja, Penghapus karet, Sendok nikel, Gelas plastik</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel benda tersebut, tuliskan <b>3 benda feromagnetik</b> (benda yang ditarik kuat oleh magnet) pada tiga kotak berikut!`,
+    fields: [
+      { label: '1. Benda feromagnetik pertama:', accepted: ['paku besi', 'paku', 'besi', 'jarum baja', 'jarum', 'baja', 'sendok nikel', 'nikel'] },
+      { label: '2. Benda feromagnetik kedua:', accepted: ['paku besi', 'paku', 'besi', 'jarum baja', 'jarum', 'baja', 'sendok nikel', 'nikel'] },
+      { label: '3. Benda feromagnetik ketiga:', accepted: ['paku besi', 'paku', 'besi', 'jarum baja', 'jarum', 'baja', 'sendok nikel', 'nikel'] }
+    ],
+    explanation: `Benda feromagnetik pada tabel adalah <b>paku besi, jarum baja, dan sendok nikel</b> (sedangkan kayu, karet, dan plastik adalah benda nonmagnetik/diamagnetik).`
+  },
+  {
+    num: 33, type: 'Isian', cognitive: 'L3', topic: 'Perubahan Energi',
+    stimulus: `<svg viewBox="0 0 240 80" width="225" height="75" style="max-width:100%;">
+      <rect x="4" y="4" width="232" height="72" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+      <text x="120" y="42" text-anchor="middle" font-size="28">🔌📻🎶</text>
+      <text x="120" y="65" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">Radio / Pengeras Suara (Speaker) Listrik</text>
+    </svg>`,
+    text: `Perhatikan gambar barang elektronik tersebut! Ketika radio atau pengeras suara (speaker) dihubungkan ke sumber listrik dan dinyalakan, terjadi perubahan energi listrik menjadi energi ....`,
+    fields: [{ label: 'Bentuk energi hasil perubahan:', accepted: ['bunyi', 'suara', 'energi bunyi', 'energi suara'] }],
+    explanation: `Radio dan speaker mengubah <b>energi listrik menjadi energi bunyi</b>.`
+  },
+  {
+    num: 34, type: 'Isian', cognitive: 'L2', topic: 'Teknologi',
+    stimulus: `<svg viewBox="0 0 260 80" width="245" height="75" style="max-width:100%;">
+      <rect x="4" y="4" width="252" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="130" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Tokoh Penemu: Thomas Alva Edison</text>
+      <text x="130" y="56" text-anchor="middle" font-size="22">💡✨</text>
+    </svg>`,
+    text: `Perhatikan nama tokoh penemu teknologi tersebut! <b>Thomas Alva Edison</b> dikenal luas sebagai tokoh penemu teknologi penerangan berupa ....`,
+    fields: [{ label: 'Jenis teknologi yang ditemukan Thomas Alva Edison:', accepted: ['lampu', 'lampu pijar', 'bola lampu', 'lampu listrik'] }],
+    explanation: `<b>Thomas Alva Edison</b> berjasa mengembangkan dan mematenkan <b>lampu pijar (bola lampu listrik)</b> yang menerangi dunia.`
+  },
+  {
+    num: 35, type: 'Isian', cognitive: 'L3', topic: 'Mitigasi Perubahan Iklim',
+    text: `Lahan lereng bukit di dekat pemukiman warga banyak mengalami penggundulan akibat penebangan pohon sehingga rawan longsor dan suhu udara meningkat. Kegiatan mitigasi penanaman kembali hutan yang gundul tersebut disebut ....`,
+    fields: [{ label: 'Istilah kegiatan penanaman kembali hutan gundul:', accepted: ['reboisasi', 'penghijauan'] }],
+    explanation: `Penanaman kembali pohon di lahan hutan yang gundul disebut <b>reboisasi</b>.`
+  },
+  {
+    num: 36, type: 'Isian', cognitive: 'L3', topic: 'Mitigasi Perubahan Iklim',
+    text: `Dalam upaya mengurangi sampah plastik sekali pakai, Rina selalu membawa botol minum sendiri (tumbler) dan tas kain saat berbelanja ke toko. Tindakan mitigasi sampah dengan cara mengurangi penggunaan barang sekali pakai tersebut menerapkan prinsip 3R bagian ....`,
+    fields: [{ label: 'Jenis prinsip 3R (Reduce / Reuse / Recycle):', accepted: ['reduce', 'mengurangi'] }],
+    explanation: `Membawa botol minum dan tas belanja sendiri untuk mengurangi timbulan sampah plastik baru merupakan penerapan prinsip <b>Reduce (mengurangi)</b>.`
+  },
+  {
+    num: 37, type: 'Isian', cognitive: 'L3', topic: 'Mitigasi Perubahan Iklim',
+    text: `Botol-botol plastik bekas minuman dikumpulkan oleh siswa kelas 5, lalu dipotong, dicat, dan dibentuk menjadi pot tanaman hias serta tempat pensil yang bermanfaat. Tindakan mitigasi mendaur ulang barang bekas menjadi produk baru yang berguna disebut ....`,
+    fields: [{ label: 'Jenis prinsip 3R yang dilakukan siswa:', accepted: ['recycle', 'daur ulang', 'mendaur ulang'] }],
+    explanation: `Mengolah kembali barang bekas menjadi produk baru yang bermanfaat merupakan kegiatan <b>Recycle (daur ulang)</b>.`
+  },
+  {
+    num: 38, type: 'Isian', cognitive: 'L4', topic: 'Lapisan Bumi',
+    table: `<table class="data-table">
+      <tr><th>No</th><th>Kenampakan Alam</th><th>Jenis Lapisan Bumi</th></tr>
+      <tr><td>1</td><td>Gunung, dataran tinggi, lembah</td><td>Litosfer (lapisan daratan/batuan)</td></tr>
+      <tr><td>2</td><td>Samudra, danau, sungai, gletser</td><td>........................................</td></tr>
+    </table>`,
+    text: `Berdasarkan tabel klasifikasi kenampakan alam tersebut, nama jenis lapisan bumi yang meliputi seluruh wilayah perairan di permukaan bumi (nomor 2) adalah ....`,
+    fields: [{ label: 'Nama lapisan perairan bumi:', accepted: ['hidrosfer'] }],
+    explanation: `Seluruh wilayah perairan di permukaan bumi (laut, sungai, danau, air tanah) termasuk bagian lapisan <b>hidrosfer</b>.`
+  },
+  {
+    num: 39, type: 'Isian', cognitive: 'L3', topic: 'Daur Air',
+    stimulus: `<svg viewBox="0 0 280 80" width="265" height="75" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="140" y="38" text-anchor="middle" font-size="22">🌧️⛰️➡️🌱💧🌍</text>
+      <text x="140" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Air hujan meresap masuk ke pori-pori tanah melalui akar pohon</text>
+    </svg>`,
+    text: `Perhatikan gambar tahapan daur air tersebut! Proses meresapnya air hujan ke dalam pori-pori tanah untuk menjadi cadangan air tanah disebut ....`,
+    fields: [{ label: 'Nama tahapan meresapnya air ke dalam tanah:', accepted: ['infiltrasi', 'peresapan'] }],
+    explanation: `Tahap masuk dan meresapnya air hujan ke dalam lapisan tanah disebut <b>infiltrasi</b>.`
+  },
+  {
+    num: 40, type: 'Isian', cognitive: 'L3', topic: 'Struktur Bumi',
+    text: `Ketika gunung berapi meletus (erupsi), cairan magma panas keluar ke permukaan bumi menjadi lava dan material vulkanik yang membentuk dataran tinggi atau kawah baru. Peristiwa keluarnya magma dari perut bumi ke permukaan bumi disebut ....`,
+    fields: [{ label: 'Istilah peristiwa keluarnya magma ke permukaan bumi:', accepted: ['vulkanisme', 'erupsi', 'gunung meletus', 'letusan gunung berapi'] }],
+    explanation: `Peristiwa naiknya magma dari dalam lapisan bumi hingga keluar ke permukaan bumi disebut <b>vulkanisme (erupsi gunung berapi)</b>.`
+  },
+
+  // === URAIAN (Nomor 41 - 45) ===
+  {
+    num: 41, type: 'Uraian', cognitive: 'L4', topic: 'Sistem Penglihatan',
+    text: `Bima sering bermain gawai (HP) sambil berbaring di kamar yang gelap dalam waktu lama sehingga matanya sering terasa perih dan lelah. Tuliskan <b>3 cara yang tepat untuk menjaga kesehatan organ penglihatan (mata)</b>!`,
+    fields: [
+      { label: '1. Cara menjaga kesehatan mata pertama:', keywords: ['jarak', 'cahaya', 'terang', 'redup', 'gelap', 'layar', 'gawai', 'hp'] },
+      { label: '2. Cara menjaga kesehatan mata kedua:', keywords: ['istirahat', 'waktu', 'lama', 'tidur', 'berkedip'] },
+      { label: '3. Cara menjaga kesehatan mata ketiga:', keywords: ['makanan', 'vitamin a', 'wortel', 'sayur', 'buah', 'periksa', 'dokter'] }
+    ],
+    explanation: `Tiga cara menjaga kesehatan mata:<br>
+    1. Membaca atau melihat layar gawai di tempat yang memiliki <b>pencahayaan cukup terang</b> dan menjaga jarak pandang ideal.<br>
+    2. <b>Mengistirahatkan mata secara berkala</b> (tidak menatap layar terus-menerus terlalu lama).<br>
+    3. Mengonsumsi <b>makanan bergizi yang kaya vitamin A</b> (seperti wortel, bayam, dan pepaya) serta memeriksakan mata bila terasa terganggu.`
+  },
+  {
+    num: 42, type: 'Uraian', cognitive: 'L5', topic: 'Ekosistem',
+    text: `Di sebuah desa, hasil panen padi petani menurun drastis karena serangan hama wereng dan tikus meningkat tajam, padahal sebelumnya sawah tersebut subur dan seimbang. Analisislah <b>3 penyebab utama ketidakseimbangan ekosistem sawah</b> tersebut!`,
+    fields: [
+      { label: '1. Penyebab pertama:', keywords: ['pestisida', 'racun', 'obat', 'kimia', 'pupuk'] },
+      { label: '2. Penyebab kedua:', keywords: ['buru', 'perburuan', 'ular', 'burung', 'elang', 'predator', 'pemangsa'] },
+      { label: '3. Penyebab ketiga:', keywords: ['limbah', 'sampah', 'pencemaran', 'air', 'tanam', 'monokultur'] }
+    ],
+    explanation: `Penyebab ketidakseimbangan ekosistem sawah:<br>
+    1. <b>Penggunaan pestisida kimia berlebihan</b> yang ikut membunuh musuh alami hama (seperti katak dan laba-laba).<br>
+    2. <b>Perburuan liar predator alami</b> seperti ular sawah dan burung hantu/elang pemakan tikus.<br>
+    3. <b>Pencemaran air irigasi</b> oleh limbah sehingga merusak kesuburan tanah dan organisme sawah.`
+  },
+  {
+    num: 43, type: 'Uraian', cognitive: 'L5', topic: 'Magnet',
+    stimulus: `<svg viewBox="0 0 280 90" width="265" height="84" style="max-width:100%;">
+      <rect x="4" y="4" width="272" height="82" rx="12" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+      <rect x="70" y="48" width="140" height="14" rx="4" fill="#64748b"/>
+      <text x="140" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">Paku Besi Besar</text>
+      <path d="M 90 36 Q 140 16 190 36" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <polygon points="188,31 196,38 186,40" fill="#dc2626"/>
+      <rect x="115" y="14" width="45" height="14" rx="3" fill="#dc2626"/>
+      <text x="137" y="24" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">Magnet</text>
+      <text x="140" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Magnet digosokkan pada batang paku besi</text>
+    </svg>`,
+    text: `Perhatikan gambar cara membuat magnet buatan tersebut! Jelaskan <b>3 langkah cara membuat magnet</b> sesuai gambar agar paku besi dapat menarik jarum pentul!`,
+    fields: [
+      { label: '1. Langkah persiapan alat dan bahan:', keywords: ['siapkan', 'magnet', 'paku', 'besi', 'baja'] },
+      { label: '2. Langkah penggosokan (arah gosokan):', keywords: ['gosok', 'digosokkan', 'searah', 'satu arah', 'berulang'] },
+      { label: '3. Langkah pengujian hasil magnet:', keywords: ['uji', 'dekatkan', 'jarum', 'klip', 'menarik', 'menempel'] }
+    ],
+    explanation: `Cara membuat magnet dengan teknik menggosok:<br>
+    1. Siapkan sebuah magnet tetap dan sebatang paku besi/baja yang akan dijadikan magnet.<br>
+    2. <b>Gosokkan salah satu kutub magnet pada permukaan paku besi secara searah (satu arah saja)</b> dan berulang-ulang.<br>
+    3. Dekatkan paku besi tersebut ke jarum pentul atau klip kertas untuk membuktikan bahwa paku sudah memiliki sifat kemagnetan.`
+  },
+  {
+    num: 44, type: 'Uraian', cognitive: 'L3', topic: 'Mitigasi Perubahan Iklim',
+    text: `Pemanasan global menyebabkan perubahan iklim ekstrem di bumi. Tuliskan <b>3 tindakan nyata mitigasi perubahan iklim</b> yang dapat kamu lakukan dalam kehidupan sehari-hari di rumah maupun di sekolah!`,
+    fields: [
+      { label: '1. Tindakan mitigasi pertama:', keywords: ['hemat', 'matikan', 'lampu', 'listrik', 'air'] },
+      { label: '2. Tindakan mitigasi kedua:', keywords: ['tanam', 'menanam', 'pohon', 'tumbuhan', 'hijau'] },
+      { label: '3. Tindakan mitigasi ketiga:', keywords: ['sampah', 'plastik', 'daur ulang', 'sepeda', 'jalan kaki', 'tumbler'] }
+    ],
+    explanation: `Contoh tindakan mitigasi perubahan iklim sehari-hari:<br>
+    1. <b>Menghemat energi listrik</b> dengan mematikan lampu, kipas angin, dan televisi saat tidak digunakan.<br>
+    2. <b>Menanam dan merawat pohon/tanaman</b> di halaman rumah dan sekolah untuk menyerap karbon dioksida.<br>
+    3. <b>Mengurangi sampah plastik (3R)</b> serta berjalan kaki atau bersepeda untuk jarak dekat.`
+  },
+  {
+    num: 45, type: 'Uraian', cognitive: 'L5', topic: 'Rangkaian Energi Listrik',
+    stimulus: `<svg viewBox="0 0 290 110" width="275" height="104" style="max-width:100%;">
+      <rect x="4" y="4" width="282" height="102" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+      <!-- Main loop -->
+      <line x1="35" y1="25" x2="35" y2="85" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="35" y1="25" x2="255" y2="25" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="35" y1="85" x2="255" y2="85" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="255" y1="25" x2="255" y2="85" stroke="#0f172a" stroke-width="2.5"/>
+      <!-- Middle branch -->
+      <line x1="95" y1="55" x2="255" y2="55" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="95" y1="25" x2="95" y2="55" stroke="#0f172a" stroke-width="2.5"/>
+      <!-- Battery -->
+      <rect x="23" y="45" width="24" height="20" fill="#0284c7"/><text x="35" y="58" text-anchor="middle" font-size="8" fill="#fff" font-weight="800">BAT</text>
+      <!-- Switch S1 on top branch (OPEN) -->
+      <rect x="125" y="16" width="38" height="16" fill="#fefce8"/>
+      <line x1="126" y1="25" x2="156" y2="14" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="142" y="13" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dc2626">S1 (Dibuka)</text>
+      <!-- Switch S2 on middle branch (CLOSED) -->
+      <line x1="130" y1="55" x2="156" y2="55" stroke="#059669" stroke-width="3"/>
+      <text x="142" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#059669">S2 (Ditutup)</text>
+      <!-- Lamps -->
+      <circle cx="205" cy="25" r="10" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><text x="205" y="28" text-anchor="middle" font-size="8" font-weight="800">L1</text>
+      <circle cx="205" cy="55" r="10" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="205" y="58" text-anchor="middle" font-size="8" font-weight="800">L2</text>
+      <circle cx="205" cy="85" r="10" fill="#facc15" stroke="#0f172a" stroke-width="2"/><text x="205" y="88" text-anchor="middle" font-size="8" font-weight="800">L3</text>
+    </svg><div class="stimulus-caption">Rangkaian Listrik Campuran dengan Saklar S1 Dibuka dan S2 Ditutup</div>`,
+    text: `Perhatikan gambar rangkaian listrik tersebut! Apabila <b>saklar S1 dibuka</b> sedangkan <b>saklar S2 ditutup</b>, jelaskan kondisi nyala ketiga lampu (<b>L1, L2, dan L3</b>) beserta alasannya!`,
+    fields: [
+      { label: '1. Kondisi Lampu L1 dan alasannya:', keywords: ['l1', 'padam', 'mati', 'terputus', 'terbuka', 's1'] },
+      { label: '2. Kondisi Lampu L2 dan L3 beserta alasannya:', keywords: ['l2', 'l3', 'menyala', 'hidup', 'tertutup', 'mengalir'] }
+    ],
+    explanation: `Analisis rangkaian listrik:<br>
+    1. <b>Lampu L1 padam (mati)</b> karena berada satu jalur dengan saklar S1 yang dibuka sehingga arus listrik menuju L1 terputus (rangkaian terbuka).<br>
+    2. <b>Lampu L2 dan L3 tetap menyala</b> karena berada pada cabang lain yang terhubung tertutup dengan kutub baterai sehingga arus listrik tetap mengalir lancar.`
+  }
+];
+
+let state = {
+  nama: '',
+  kelas: '',
+  currentIdx: 0,
+  answers: {},
+  evaluated: {},
+  timeLeft: 120 * 60,
+  timerId: null
+};
+
+function startQuiz() {
+  const nama = document.getElementById('input-nama').value.trim();
+  const kelas = document.getElementById('input-kelas').value.trim();
+  if (!nama || !kelas) {
+    document.getElementById('start-error').style.display = 'block';
+    return;
+  }
+  state.nama = nama;
+  state.kelas = kelas;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-exam').classList.remove('hidden');
+  document.getElementById('bottom-nav').classList.remove('hidden');
+  document.getElementById('disp-student').textContent = `${nama} • Kelas ${kelas}`;
+  buildMap();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const h = Math.floor(state.timeLeft / 3600);
+  const m = Math.floor((state.timeLeft % 3600) / 60);
+  const s = state.timeLeft % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `⏱️ ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (state.timeLeft <= 300) el.classList.add('urgent');
+}
+
+function buildMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = questions.map((q, idx) => {
+    let cls = 'map-btn';
+    if (idx === state.currentIdx) cls += ' active';
+    if (state.evaluated[idx] === true) cls += ' answered-correct';
+    else if (state.evaluated[idx] === false) cls += ' answered-wrong';
+    return `<button class="${cls}" onclick="goToQuestion(${idx})">${q.num}</button>`;
+  }).join('');
+  const answeredCount = Object.keys(state.evaluated).length;
+  document.getElementById('disp-progress').textContent = `Terjawab: ${answeredCount} / ${questions.length}`;
+}
+
+function toggleMap() {
+  document.getElementById('question-map-card').classList.toggle('hidden');
+}
+
+function goToQuestion(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  buildMap();
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) goToQuestion(state.currentIdx - 1);
+}
+
+function nextQuestion() {
+  if (state.currentIdx < questions.length - 1) goToQuestion(state.currentIdx + 1);
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = questions[idx];
+  const card = document.getElementById('question-card');
+  const isEvaluated = idx in state.evaluated;
+  const isCorrect = state.evaluated[idx];
+
+  const typeLabel = q.type === 'PG' ? 'Pilihan Ganda' :
+                    q.type === 'Isian' ? 'Isian Singkat' : 'Uraian';
+
+  let bodyHTML = `
+    <div class="q-header">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span class="q-num-badge">Soal No. ${q.num}</span>
+        <span class="q-type-badge">${typeLabel}</span>
+      </div>
+      <span class="q-cog-badge">${q.topic} • Level ${q.cognitive}</span>
+    </div>
+  `;
+
+  if (q.stimulus) {
+    bodyHTML += `<div class="stimulus-box">${q.stimulus}</div>`;
+  }
+  if (q.table) {
+    bodyHTML += q.table;
+  }
+
+  bodyHTML += `<div class="q-text">${q.text}</div>`;
+
+  if (q.type === 'PG') {
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAns = state.answers[idx];
+    bodyHTML += `<div class="options-list">`;
+    q.options.forEach((opt, oIdx) => {
+      let cls = 'option-item';
+      if (userAns === oIdx) cls += ' selected';
+      if (isEvaluated) {
+        if (oIdx === q.answer) cls += ' correct-opt';
+        else if (userAns === oIdx && oIdx !== q.answer) cls += ' wrong-opt';
+      }
+      bodyHTML += `
+        <div class="${cls}" onclick="selectPG(${idx}, ${oIdx})">
+          <div class="opt-marker">${letters[oIdx]}</div>
+          <div class="opt-label-text">${opt}</div>
+        </div>`;
+    });
+    bodyHTML += `</div>`;
+  } else {
+    const savedVals = state.answers[idx] || q.fields.map(() => '');
+    bodyHTML += `<div class="input-boxes-wrap">`;
+    q.fields.forEach((f, fIdx) => {
+      const inpId = `inp-${idx}-${fIdx}`;
+      if (q.type === 'Uraian') {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <textarea id="${inpId}" class="answer-textarea"
+                      oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                      placeholder="Tuliskan jawabanmu di sini...">${savedVals[fIdx] || ''}</textarea>
+          </div>`;
+      } else {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <input type="text" id="${inpId}" class="answer-input" value="${savedVals[fIdx] || ''}"
+                   oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                   placeholder="Ketik jawaban singkat di sini...">
+          </div>`;
+      }
+    });
+    bodyHTML += `</div>
+      <button class="btn btn-success" style="margin-top:12px; width:100%;" onclick="checkTextAnswer(${idx})">✔️ Periksa Jawaban</button>`;
+  }
+
+  if (isEvaluated) {
+    bodyHTML += `
+      <div class="feedback-box ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+        <div class="feedback-title">${isCorrect ? '✅ JAWABAN BENAR' : '❌ JAWABAN SALAH'}</div>
+        <div class="feedback-exp"><strong>Pembahasan:</strong><br>${q.explanation}</div>
+      </div>`;
+  }
+
+  card.innerHTML = bodyHTML;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-prev').style.opacity = idx === 0 ? '0.5' : '1';
+  document.getElementById('btn-next').disabled = idx === questions.length - 1;
+  document.getElementById('btn-next').style.opacity = idx === questions.length - 1 ? '0.5' : '1';
+}
+
+function selectPG(qIdx, oIdx) {
+  state.answers[qIdx] = oIdx;
+  const isCorrect = oIdx === questions[qIdx].answer;
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function saveTextInput(qIdx, fIdx, val) {
+  if (!state.answers[qIdx]) state.answers[qIdx] = questions[qIdx].fields.map(() => '');
+  state.answers[qIdx][fIdx] = val;
+}
+
+function normalizeStr(s) {
+  return String(s || '').toLowerCase().trim().replace(/[.!?,"']/g, '').replace(/\s+/g, ' ');
+}
+
+function checkTextAnswer(qIdx) {
+  const q = questions[qIdx];
+  const vals = state.answers[qIdx] || [];
+  if (vals.some(v => !v || !v.trim())) {
+    alert('Harap lengkapi semua kotak jawaban terlebih dahulu!');
+    return;
+  }
+
+  const normalizedVals = vals.map(v => normalizeStr(v));
+
+  // Cek keunikan jawaban untuk soal dengan 3 kotak benda feromagnetik (No. 32)
+  if (q.num === 32) {
+    const uniqueVals = new Set(normalizedVals);
+    if (uniqueVals.size < 3) {
+      state.evaluated[qIdx] = false;
+      playSound(false);
+      renderQuestion();
+      buildMap();
+      return;
+    }
+  }
+
+  const isCorrect = q.fields.every((f, i) => {
+    const userVal = normalizedVals[i];
+    if (f.accepted) {
+      return f.accepted.some(acc => normalizeStr(acc) === userVal);
+    } else if (f.keywords) {
+      return userVal.length >= 3 && f.keywords.some(kw => userVal.includes(kw.toLowerCase()));
+    }
+    return false;
+  });
+
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function openConfirmModal() {
+  const answered = Object.keys(state.evaluated).length;
+  const remaining = questions.length - answered;
+  document.getElementById('modal-unanswered-info').textContent =
+    remaining > 0 ? `Masih ada ${remaining} soal yang belum diperiksa/dijawab.` : `Semua 45 soal sudah dikerjakan dengan baik!`;
+  document.getElementById('confirm-modal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirm-modal').classList.remove('show');
+}
+
+function submitQuiz() {
+  closeConfirmModal();
+  if (state.timerId) clearInterval(state.timerId);
+
+  let correctCount = 0;
+  questions.forEach((q, idx) => {
+    if (state.evaluated[idx] === true) correctCount++;
+  });
+  const wrongCount = questions.length - correctCount;
+  const score = Math.round((correctCount / questions.length) * 100);
+
+  document.getElementById('screen-exam').classList.add('hidden');
+  document.getElementById('bottom-nav').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  document.getElementById('res-identity').textContent = `${state.nama} • Kelas ${state.kelas}`;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-correct').textContent = correctCount;
+  document.getElementById('res-wrong').textContent = wrongCount;
+}
+
+function toggleFullReview() {
+  const cont = document.getElementById('full-review-container');
+  cont.classList.toggle('hidden');
+  if (!cont.classList.contains('hidden') && !cont.innerHTML) {
+    cont.innerHTML = `<h3 style="color:#0369a1; margin-bottom:12px;">Pembahasan Lengkap 45 Soal</h3>` +
+      questions.map((q, idx) => {
+        const ok = state.evaluated[idx] === true;
+        return `
+          <div style="border:2px solid ${ok ? '#6ee7b7' : '#fca5a5'}; background:${ok ? '#f0fdf4' : '#fef2f2'}; border-radius:14px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:800; color:${ok ? '#065f46' : '#991b1b'}; margin-bottom:4px;">
+              No. ${q.num} (${q.type} • ${q.topic} • Level ${q.cognitive}) — ${ok ? '✅ BENAR' : '❌ SALAH / BELUM DIJAWAB'}
+            </div>
+            ${q.stimulus ? `<div class="stimulus-box" style="margin-top:6px;">${q.stimulus}</div>` : ''}
+            ${q.table ? q.table : ''}
+            <div style="font-size:0.95rem; font-weight:600; margin:6px 0;">${q.text}</div>
+            <div style="font-size:0.92rem; background:#fff; padding:9px 11px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Pembahasan:</strong><br>${q.explanation}
+            </div>
+          </div>`;
+      }).join('');
+  }
+}
+</script>
+</body>
+</html>
